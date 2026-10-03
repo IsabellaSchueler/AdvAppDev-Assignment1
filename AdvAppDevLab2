@@ -1,0 +1,56 @@
+# Project name: AdvAppDevLab2.py
+# Date: 9/30/2026
+# Course: IT3883/W01
+#Student Name: Bella Schueler
+#Assignment Number: Lab 2
+#Purpose: This program reads student names and scores from a file, calculates their averages, and displays them sorted by average.
+#
+#Resources:W3Schools was referenced for more research on file opening, string splitting, and list sorting
+
+from fileinput import filename
+
+
+def main():
+    # This will ask the user for the name of the input file
+    filename = "Assignment2input.txt"
+
+    with open(filename, "r") as f:
+        contents = f.read()
+        print("File size:", len(contents))
+        print(repr(contents))
+ 
+    # this will be the list that will hold (name, average) pairs for every student
+    students = []
+ 
+    # this will open the file for reading; "with" closes it automatically when done
+    with open(filename, "r") as file:
+        for line in file:
+            # this will remove whitespace/newline characters from both ends of the line
+            line = line.strip()
+ 
+            # This will skip any blank lines in the file
+            if line == "":
+                continue
+ 
+            # This will split the line on spaces: first item is the name, the rest are scores
+            fields = line.split(" ")
+            name = fields[0]
+ 
+            # This will convert the 6 score strings to numbers
+            scores = [float(score) for score in fields[1:7]]
+ 
+            # This will calculate the average of the scores
+            average = sum(scores) / len(scores)
+ 
+            # this stores the student's name and average together
+            students.append((name, average))
+ 
+    # this will sort the list by average (the second item in each pair), highest first
+    students.sort(key=lambda student: student[1], reverse=True)
+ 
+    # this will print each student's name and average, rounded to 2 decimal places
+    for name, average in students:
+        print(f"{name} {average:.2f}")
+ 
+# this runs the program
+main()
