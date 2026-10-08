@@ -9,6 +9,7 @@
 #Resources: Python documentation of tkinter, W3Schools tkinter python module,
 #  W3schools GUI programming (in python)
 #
+from builtins import ValueError, float
 import tkinter as tk
 
 #This will be the conversion factor for 1 mpg to 0.425143707 kn/l
