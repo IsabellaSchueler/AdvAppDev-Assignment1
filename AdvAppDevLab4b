@@ -5,7 +5,8 @@
 #Purpose: This program receives a string from another program (Program A) over a TCP socket,
 #  converts the string to uppercase, and sends it back to Program A.
 #
-#Resources: Python documentation of socket module, W3Schools socket programming (in python), Stack Overflow socket programming examples
+#Resources: Python documentation of socket module, W3Schools socket programming (in python), 
+# Stack Overflow socket programming examples
 #
 
 import socket

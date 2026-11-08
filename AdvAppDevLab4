@@ -6,7 +6,8 @@
 # and receives the uppercase version of the string back from Program B. 
 # The program then displays the received uppercase string to the user.
 #
-#Resources: Python documentation of socket module, W3Schools socket programming (in python), Stack Overflow socket programming examples
+#Resources: Python documentation of socket module, W3Schools socket programming (in python), 
+# Stack Overflow socket programming examples
 #
 
 # imports socket module to create a TCP socket for communication between two programs
