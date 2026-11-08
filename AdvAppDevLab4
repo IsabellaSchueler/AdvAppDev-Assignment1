@@ -1,0 +1,24 @@
+# Project name: AdvAppDevLab4.py
+# Date: 11/6/2026
+# Course: IT3883/W01
+#Student Name: Bella Schueler
+#Purpose: 
+#
+#Resources: 
+#
+
+import socket
+
+HOST = "127.0.0.1"
+PORT = 45000
+
+message = input("Enter a string: ")
+
+# Connect to B, send the string, wait for the reply
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+client.connect((HOST, PORT))
+client.sendall(message.encode())
+reply = client.recv(1024).decode()
+print("Received:", reply)
+client.close()
+
