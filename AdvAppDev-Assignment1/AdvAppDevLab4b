@@ -1,0 +1,29 @@
+# Project name: AdvAppDevLab4b.py
+# Date: 11/6/2026
+# Course: IT3883/W01
+#Student Name: Bella Schueler
+#Purpose: This program receives a string from another program (Program A) over a TCP socket,
+#  converts the string to uppercase, and sends it back to Program A.
+#
+#Resources: Python documentation of socket module, W3Schools socket programming (in python), 
+# Stack Overflow socket programming examples
+#
+
+import socket
+
+# sets the host and port for the server to listen on
+HOST = "127.0.0.1"
+PORT = 45000
+
+# Create a TCP socket and wait for a connection
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind((HOST, PORT))
+server.listen(1)
+print("Program B listening...")
+
+# Accept a connection from Program A
+conn, addr = server.accept()
+data = conn.recv(1024).decode()   # receive string from A
+conn.sendall(data.upper().encode())  # send it back in uppercase
+conn.close()
+server.close()
