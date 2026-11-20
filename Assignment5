@@ -4,14 +4,12 @@
 # Assignment Number: Lab 5
 # Due Date: 11/20/2026
 # Purpose: This program creates a SQLite database and a table to hold daily
-#          temperature readings. It reads the readings from an input text file
-#          (one "Day Temperature" pair per line), inserts each reading into the
-#          table, then uses SQL queries to compute and print the average
-#          temperature for Sunday and for Thursday.
+#          temperature readings. It reads the readings from an input text file, inserts each reading into the
+#          table, then uses SQL queries to compute and print the average temperature for Sunday and for Thursday.
 # Resources used:
 #   - Python sqlite3 documentation: https://docs.python.org/3/library/sqlite3.html
 #   - SQLite AVG() aggregate function documentation: https://www.sqlite.org/lang_aggfunc.html
-#   - Course materials / assignment instructions
+
  
 import sqlite3
 import os
