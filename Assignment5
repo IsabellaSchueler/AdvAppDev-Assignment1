@@ -1,0 +1,69 @@
+# Program Name: Assignment5.py
+# Course: IT3883/Section W01
+# Student Name: Bella Scuheler
+# Assignment Number: Lab 5
+# Due Date: 11/20/2026
+# Purpose: This program creates a SQLite database and a table to hold daily
+#          temperature readings. It reads the readings from an input text file
+#          (one "Day Temperature" pair per line), inserts each reading into the
+#          table, then uses SQL queries to compute and print the average
+#          temperature for Sunday and for Thursday.
+# Resources used:
+#   - Python sqlite3 documentation: https://docs.python.org/3/library/sqlite3.html
+#   - SQLite AVG() aggregate function documentation: https://www.sqlite.org/lang_aggfunc.html
+#   - Course materials / assignment instructions
+ 
+import sqlite3
+import os
+ 
+DB_FILE = "temperatures.db"            # name of the SQLite database file
+INPUT_FILE = "Assignment5input.txt"    # name of the input data file
+ 
+# Remove any old copy of the database so each run starts with a clean table
+if os.path.exists(DB_FILE):
+    os.remove(DB_FILE)
+ 
+# 1. Create (connect to) the SQLite database
+conn = sqlite3.connect(DB_FILE)
+cursor = conn.cursor()
+
+# 2. Create the table with ID (primary key), Day_Of_Week (string), Temperature_Value (float)
+cursor.execute("""
+    CREATE TABLE Temperatures (
+        ID INTEGER PRIMARY KEY AUTOINCREMENT,
+        Day_Of_Week TEXT NOT NULL,
+        Temperature_Value REAL NOT NULL
+    )
+""")
+ 
+# 3. Read the input file and collect each (day, temperature) pair
+rows = []
+with open(INPUT_FILE, "r") as infile:
+    for line in infile:
+        line = line.strip()
+        if not line:                      # skip any blank lines
+            continue
+        parts = line.split()              # e.g. ["Friday", "83.4"]
+        day = parts[0]
+        temp = float(parts[1].rstrip("$"))  # convert to float (ignore a stray '$' if present)
+        rows.append((day, temp))
+ 
+# Insert all the readings into the table (ID is generated automatically)
+cursor.executemany(
+    "INSERT INTO Temperatures (Day_Of_Week, Temperature_Value) VALUES (?, ?)",
+    rows
+)
+conn.commit()                             # save the inserts to the database
+print(f"Inserted {len(rows)} records into the database.\n")
+
+# 4. Use SQL to compute the average temperature for Sunday and Thursday
+for day in ("Sunday", "Thursday"):
+    cursor.execute(
+        "SELECT AVG(Temperature_Value) FROM Temperatures WHERE Day_Of_Week = ?",
+        (day,)
+    )
+    average = cursor.fetchone()[0]        # the single AVG() result
+    print(f"Average temperature for {day}: {average:.2f}")
+ 
+# Close the database connection
+conn.close()
