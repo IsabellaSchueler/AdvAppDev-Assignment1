@@ -1,0 +1,58 @@
+# Program Name: AdvAppDevFinalS2CoinConverter.py
+# Course: IT3883/Section W01
+# Student Name: Bella Scuheler
+# Assignment Number: Final Project
+# Due Date: 12/10/2026
+
+#Sprint 2 - Coin Converter with corrections 
+
+
+# Value of each coin in CENTS. Every spelling maps to the same value.
+COIN_VALUES = {
+    "penny": 1, "pennies": 1,
+    "nickel": 5, "nickels": 5,
+    "dime": 10, "dimes": 10,
+    "quarter": 25, "quarters": 25,
+}
+
+#This returns the total in cents for a sentence like '1 dime and 2 nickels'.
+#Raises ValueError with a readable message if the sentence is invalid.
+def convert(sentence):
+    
+    # This normalizes: lower-case, and collapse repeated whitespace into single spaces
+    words = sentence.lower().split()
+    text = " ".join(words)
+    if text == "":
+        raise ValueError("input is empty")
+
+    total_cents = 0
+    # Each piece should look like "<quantity> <denomination>"
+    for part in text.split(" and "):
+        pieces = part.split(" ")
+        if len(pieces) != 2:
+            raise ValueError("could not understand '%s'" % part)
+        quantity, type = pieces
+        if not quantity.isdigit():
+            raise ValueError("'%s' is not a whole-number quantity" % quantity)
+        if type not in COIN_VALUES:
+            raise ValueError("unknown coin '%s'" % type)
+        total_cents += int(quantity) * COIN_VALUES[type]
+    return total_cents
+
+
+def format_amount(cents):
+    #Turn a whole number of cents into a dollar string, e.g. 1120 -> '11.20'.
+    return "%d.%02d" % (cents // 100, cents % 100)
+
+
+def main():
+    sentence = input("Enter coins: ")
+    try:
+        print(format_amount(convert(sentence)))
+    except ValueError as err:
+        print("Error:", err)
+
+
+if __name__ == "__main__":
+    main()
+

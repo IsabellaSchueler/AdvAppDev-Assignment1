@@ -1,0 +1,34 @@
+# Program Name: AdvAppDevFinalS1CoinConverter.py
+# Course: IT3883/Section W01
+# Student Name: Bella Scuheler
+# Assignment Number: Final Project
+# Due Date: 12/10/2026
+
+#Sprint 1 - Coin Converter first pass
+
+# This holds the value of each coin in dollars 
+COIN_VALUES = {
+    "pennies": 0.01,
+    "nickels": 0.05,
+    "dimes": 0.10,
+    "quarters": 0.25,
+}
+
+# this converts to float and ignores a stray '$' if present
+def convert(sentence):
+    #Return the dollar amount described by a sentence.
+    total = 0.0
+    # Split the sentence into "quantity denomination" pieces
+    for part in sentence.split(" and "):
+        quantity, type = part.split(" ")
+        total += int(quantity) * COIN_VALUES[type]
+    return total
+
+# this runs the program
+def main():
+    sentence = input("Enter coins: ")
+    print(convert(sentence))
+
+
+if __name__ == "__main__":
+    main()
